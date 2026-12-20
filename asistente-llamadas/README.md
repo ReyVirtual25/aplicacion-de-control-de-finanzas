@@ -13,25 +13,18 @@ Todo corre en tu computadora y no cuesta nada. El audio no se guarda nunca. Solo
 
 ## 1. Instalar (una sola vez)
 
-**a) Python 3.12**
-1. Entra a python.org, ve a Downloads y baja **Python 3.12** para Windows.
-2. Al abrir el instalador, marca abajo la casilla **"Add Python to PATH"**. Esto es importante.
-3. Presiona **Install Now**.
-
-**b) Ollama (arma la nota y las sugerencias que no están en tu base)**
-1. Entra a ollama.com, baja la versión para Windows e instálala.
-2. Abre **PowerShell** (tecla Windows, escribe "PowerShell", Enter) y pega esto:
-   ```
-   ollama pull qwen2.5:3b
-   ```
-3. Espera a que termine. Son unos 2 GB y se bajan una sola vez.
-
-**c) La app**
 1. Abre la carpeta `asistente-llamadas`.
-2. Dale doble clic a **`instalar.bat`** y espera a que diga "Listo" (tarda unos minutos).
-3. Dale doble clic a **`crear_accesos.bat`**. Pone un ícono en tu escritorio y te pregunta si quieres que la app se abra sola al prender la computadora. Te recomiendo decirle que sí (S).
+2. Dale doble clic a **`instalar`**.
+3. Si Windows dice "Windows protegió su PC", presiona **Más información** y luego **Ejecutar de todas formas**.
+4. Si te pide permiso para instalar algo, dale **Sí**.
+5. Espera de 15 a 30 minutos y no cierres la ventana negra. El instalador hace todo solo:
+   - Instala Python y Ollama si no los tienes.
+   - Baja el modelo de las notas (unos 2 GB), el de voz (unos 500 MB) y la traducción (unos 400 MB).
+   - Crea el ícono **Asistente de llamadas** en tu escritorio.
+6. Al final te pregunta si quieres que la app se abra sola al prender la computadora. Te recomiendo decirle que sí (**S**).
+7. Cuando termina, abre la app sola.
 
-**La primera vez que la abras** baja el modelo de voz (unos 500 MB) y la traducción (unos 400 MB). Necesita internet solo esa vez. Cuando el punto de arriba se ponga verde, ya está lista.
+Si algo falla, el instalador te dice qué pasó. Toma foto de la ventana y mándamela. Puedes volver a abrir `instalar` las veces que quieras: se salta lo que ya está instalado.
 
 ---
 

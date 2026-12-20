@@ -8,6 +8,19 @@ echo    Tarda unos 15 a 30 minutos. NO cierres esta ventana.
 echo    Si Windows te pide permiso, dale que Si.
 echo ==========================================================
 
+rem Windows no acepta rutas muy largas: si la carpeta esta muy adentro, la copio a una ruta corta
+set "DEST=%USERPROFILE%\asistente-llamadas"
+powershell -NoProfile -Command "if ((Get-Location).Path.Length -gt 60) { exit 1 } else { exit 0 }"
+if not errorlevel 1 goto pathok
+if /i "%CD%"=="%DEST%" goto pathok
+echo.
+echo La carpeta esta en una ruta muy larga para Windows.
+echo La copio a %DEST% y sigo desde ahi...
+robocopy "%CD%" "%DEST%" /E /XD .venv /NFL /NDL /NJH /NJS /NP >nul
+start "" "%DEST%\instalar.bat"
+exit /b 0
+:pathok
+
 echo.
 echo [1/6] Revisando Python...
 call :findpy
@@ -48,7 +61,6 @@ echo.
 echo [4/6] Instalando la app...
 if not exist .venv\Scripts\python.exe "%PY%" -m venv .venv
 if not exist .venv\Scripts\python.exe goto novenv
-.venv\Scripts\python.exe -m pip install --upgrade pip --quiet --disable-pip-version-check
 .venv\Scripts\python.exe -m pip install -r requirements.txt --disable-pip-version-check
 if errorlevel 1 goto nopip
 

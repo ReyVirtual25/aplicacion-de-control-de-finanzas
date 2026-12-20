@@ -1,0 +1,16 @@
+{
+  "modelo_whisper": "small",
+  "dispositivo": "cpu",
+  "hilos_cpu": 0,
+  "modelo_ollama": "qwen2.5:3b",
+  "url_ollama": "http://localhost:11434",
+  "idioma_nota": "en",
+  "carpeta_notas": "",
+  "atajo_iniciar_detener": "ctrl+alt+l",
+  "atajo_mostrar_ocultar": "ctrl+alt+h",
+  "microfono": "",
+  "salida_audio": "",
+  "sensibilidad_voz": 0.008,
+  "silencio_fin_seg": 0.7,
+  "max_segmento_seg": 12
+}

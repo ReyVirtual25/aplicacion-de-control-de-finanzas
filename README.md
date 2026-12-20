@@ -21,3 +21,7 @@ Requiere .NET 8 SDK:
 ```bash
 cd consola-csharp && dotnet run
 ```
+
+## Asistente de llamadas (asistente-llamadas/)
+
+App de escritorio para Windows que transcribe llamadas en vivo y arma la nota al final, todo local y gratis. Instrucciones en `asistente-llamadas/README.md`.

@@ -11,16 +11,25 @@ DEFAULTS = {
     "dispositivo": "cpu",
     "hilos_cpu": 0,
     "modelo_ollama": "qwen2.5:3b",
+    "hilos_ollama": 4,
     "url_ollama": "http://localhost:11434",
     "idioma_nota": "en",
     "carpeta_notas": "",
+    "traducir": True,
+    "traducir_yo": False,
+    "sugerencias_ia": True,
+    "auto_detectar_llamada": True,
+    "apps_llamada": [
+        "lightspeed"
+    ],
     "atajo_iniciar_detener": "ctrl+alt+l",
     "atajo_mostrar_ocultar": "ctrl+alt+h",
+    "atajo_sugerir": "ctrl+alt+s",
     "microfono": "",
     "salida_audio": "",
     "sensibilidad_voz": 0.008,
     "silencio_fin_seg": 0.7,
-    "max_segmento_seg": 12,
+    "max_segmento_seg": 12
 }
 
 

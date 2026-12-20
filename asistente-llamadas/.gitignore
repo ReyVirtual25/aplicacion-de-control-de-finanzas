@@ -1,3 +1,5 @@
 .venv/
 __pycache__/
 ventana.json
+app.log
+modelos_traduccion/

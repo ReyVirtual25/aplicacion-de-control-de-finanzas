@@ -1,5 +1,8 @@
-"""Muestra los microfonos y salidas de audio, para poner el nombre en config.json."""
+"""Muestra microfonos, salidas de audio y las apps que usan el microfono,
+para poner los nombres en config.json."""
 import pyaudiowpatch as pyaudio
+
+from .calldetect import mic_apps
 
 
 def main():
@@ -15,6 +18,14 @@ def main():
     for d in pa.get_loopback_device_info_generator():
         print(f"  {d['name'].replace(' [Loopback]', '')}")
     pa.terminate()
+
+    active, seen = mic_apps()
+    print("\nAPPS QUE HAN USADO EL MICROFONO (para \"apps_llamada\" en config.json):")
+    for app in seen:
+        mark = "  <- USANDOLO AHORITA" if app in active else ""
+        print(f"  {app}{mark}")
+    print("\nTip: abre este archivo DURANTE una llamada de Lightspeed y busca la que diga")
+    print("'USANDOLO AHORITA'. Pon una parte de ese nombre en \"apps_llamada\".")
 
 
 if __name__ == "__main__":

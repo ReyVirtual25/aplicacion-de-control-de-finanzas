@@ -20,5 +20,6 @@ if errorlevel 1 (
   exit /b 1
 )
 echo.
-echo Listo. Ahora abre iniciar.bat
+echo Listo. Ahora abre crear_accesos.bat para poner el icono en tu escritorio,
+echo o abre iniciar.bat para probarla.
 pause

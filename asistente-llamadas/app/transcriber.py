@@ -58,7 +58,7 @@ class Transcriber:
             self.on_status(f"No pude cargar Whisper: {e}", "error")
             return
         self.ready.set()
-        self.on_status("Listo. Presiona Iniciar o el atajo.", "ok")
+        self.on_status("Listo. Empieza solo con la llamada, o con el botón Iniciar.", "ok")
         while True:
             ts, speaker, audio = self.q.get()
             try:

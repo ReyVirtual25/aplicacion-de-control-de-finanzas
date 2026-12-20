@@ -4,7 +4,7 @@ import html
 from PySide6.QtCore import QRectF, Qt, QTimer, Signal
 from PySide6.QtGui import QColor, QFont, QGuiApplication, QPainter, QPainterPath, QPen
 from PySide6.QtWidgets import (
-    QGraphicsDropShadowEffect, QHBoxLayout, QLabel, QPushButton, QSizeGrip, QSlider,
+    QFrame, QGraphicsDropShadowEffect, QHBoxLayout, QLabel, QPushButton, QSizeGrip, QSlider,
     QStackedWidget, QTextBrowser, QTextEdit, QVBoxLayout, QWidget,
 )
 
@@ -27,6 +27,14 @@ QPushButton#start { background: #23764a; border-color: #34a065; font-weight: 600
 QPushButton#start[rec="true"] { background: #a63232; border-color: #d04848; }
 QPushButton#icon { padding: 2px 7px; min-width: 14px; }
 QTextBrowser { background: transparent; border: none; color: #ffffff; }
+QFrame#sug { background: rgba(18,30,44,0.94); border: 1px solid rgba(124,196,255,0.35);
+             border-left: 3px solid #4cd182; border-radius: 8px; }
+QFrame#sug QLabel { background: transparent; }
+QLabel#sugtitle { color: #9fe3b8; font-size: 11px; font-weight: 600; }
+QLabel#say { color: #ffffff; font-weight: 600; }
+QLabel#trans { color: #b4c0cc; font-style: italic; }
+QLabel#ask { color: #ffd479; }
+QPushButton#help { background: #1f5f8b; border-color: #3a86bd; }
 QTextEdit { background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.15);
             border-radius: 6px; color: #ffffff; padding: 4px; }
 QSlider::groove:horizontal { height: 4px; background: rgba(255,255,255,0.25); border-radius: 2px; }
@@ -48,6 +56,7 @@ def _shadow(widget):
 class Overlay(QWidget):
     start_stop = Signal()
     retry_note = Signal()
+    help_requested = Signal()
     closing = Signal()
 
     def __init__(self, cfg, state):
@@ -127,6 +136,34 @@ class Overlay(QWidget):
         self.stack.addWidget(note_page)
         root.addWidget(self.stack, 1)
 
+        # Cuadro de sugerencia: que decir y que preguntar
+        self.sug = QFrame()
+        self.sug.setObjectName("sug")
+        sl = QVBoxLayout(self.sug)
+        sl.setContentsMargins(9, 6, 9, 7)
+        sl.setSpacing(3)
+        head = QHBoxLayout()
+        self.sug_title = QLabel("")
+        self.sug_title.setObjectName("sugtitle")
+        head.addWidget(self.sug_title, 1)
+        close_sug = QPushButton("×")
+        close_sug.setObjectName("icon")
+        close_sug.setToolTip("Cerrar sugerencia")
+        close_sug.clicked.connect(lambda: self.sug.setVisible(False))
+        head.addWidget(close_sug)
+        sl.addLayout(head)
+        self.sug_labels = {}
+        for key, obj in (("decir", "say"), ("decir_es", "trans"),
+                         ("preguntar", "ask"), ("preguntar_es", "trans")):
+            lab = QLabel("")
+            lab.setObjectName(obj)
+            lab.setWordWrap(True)
+            lab.setTextInteractionFlags(Qt.TextSelectableByMouse)
+            sl.addWidget(lab)
+            self.sug_labels[key] = lab
+        self.sug.setVisible(False)
+        root.addWidget(self.sug)
+
         # Fila de abajo: iniciar/detener, ver nota, transparencia
         bottom = QHBoxLayout()
         self.hotkey_label = pretty(cfg.get("atajo_iniciar_detener", "ctrl+alt+l"))
@@ -135,6 +172,13 @@ class Overlay(QWidget):
         self.btn_start.setCursor(Qt.PointingHandCursor)
         self.btn_start.clicked.connect(self.start_stop.emit)
         bottom.addWidget(self.btn_start)
+        self.btn_help = QPushButton("Ayúdame")
+        self.btn_help.setObjectName("help")
+        self.btn_help.setToolTip("Sugiere qué decir según lo último que dijo el cliente ("
+                                 + pretty(cfg.get("atajo_sugerir", "ctrl+alt+s")) + ")")
+        self.btn_help.setCursor(Qt.PointingHandCursor)
+        self.btn_help.clicked.connect(self.help_requested.emit)
+        bottom.addWidget(self.btn_help)
         self.btn_note = QPushButton("Ver nota")
         self.btn_note.clicked.connect(self.show_note_page)
         self.btn_note.setVisible(False)
@@ -166,7 +210,7 @@ class Overlay(QWidget):
             if screen is not None:
                 return
         area = QGuiApplication.primaryScreen().availableGeometry()
-        w, h = 440, 340
+        w, h = 470, 480
         self.setGeometry(area.right() - w - 20, area.top() + 40, w, h)
 
     def state(self):
@@ -206,6 +250,10 @@ class Overlay(QWidget):
         f.setPixelSize(self.font_px)
         self.transcript.setFont(f)
         self.note_edit.setFont(f)
+        for key, lab in getattr(self, "sug_labels", {}).items():
+            g = QFont("Segoe UI")
+            g.setPixelSize(self.font_px + (1 if key == "decir" else -1))
+            lab.setFont(g)
 
     # Mover la ventana arrastrando desde cualquier parte vacia
     def mousePressEvent(self, e):
@@ -218,26 +266,56 @@ class Overlay(QWidget):
         self.dot.setStyleSheet(f"color: {STATUS_COLORS.get(kind, '#c9d3de')};")
 
     def set_recording(self, rec):
-        self.btn_start.setText(f"Detener ({self.hotkey_label})" if rec
-                               else f"Iniciar ({self.hotkey_label})")
+        self.btn_start.setText("Detener" if rec else "Iniciar")
+        self.btn_start.setToolTip(f"Atajo: {self.hotkey_label}")
         self.btn_start.setProperty("rec", "true" if rec else "false")
         self.btn_start.style().unpolish(self.btn_start)
         self.btn_start.style().polish(self.btn_start)
 
     def clear_transcript(self):
         self.transcript.clear()
+        self.sug.setVisible(False)
         self.has_note = False
         self.btn_note.setVisible(False)
 
-    def add_line(self, speaker, text):
+    def add_line(self, speaker, text, translation=""):
         bar = self.transcript.verticalScrollBar()
         at_bottom = bar.value() >= bar.maximum() - 4
         color = SPEAKER_COLORS.get(speaker, "#ffffff")
+        extra = ""
+        if translation:
+            extra = (f'<br><span style="color:#b4c0cc; font-style:italic">'
+                     f'{html.escape(translation)}</span>')
         self.transcript.append(
-            f'<p style="margin:0 0 6px 0"><span style="color:{color}; font-weight:600">'
-            f'{html.escape(speaker)}:</span> {html.escape(text)}</p>')
+            f'<p style="margin:0 0 7px 0"><span style="color:{color}; font-weight:600">'
+            f'{html.escape(speaker)}:</span> {html.escape(text)}{extra}</p>')
         if at_bottom:
             bar.setValue(bar.maximum())
+
+    def show_suggestion(self, s):
+        src = "de tu base" if s.get("fuente") == "base" else "de la IA, revísala antes de decirla"
+        tema = s.get("tema") or "Sugerencia"
+        self.sug_title.setText(f"{tema.upper()}  ·  {src}")
+        values = {
+            "decir": f"Di: {s['decir']}" if s.get("decir") else "",
+            "decir_es": s.get("decir_es", ""),
+            "preguntar": f"Pregúntale: {s['preguntar']}" if s.get("preguntar") else "",
+            "preguntar_es": s.get("preguntar_es", ""),
+        }
+        for key, lab in self.sug_labels.items():
+            lab.setText(values[key])
+            lab.setVisible(bool(values[key]))
+        self.sug.setVisible(True)
+
+    def show_thinking(self, text="Pensando una respuesta..."):
+        self.sug_title.setText("SUGERENCIA")
+        for key, lab in self.sug_labels.items():
+            lab.setText(text if key == "decir" else "")
+            lab.setVisible(key == "decir")
+        self.sug.setVisible(True)
+
+    def hide_suggestion(self):
+        self.sug.setVisible(False)
 
     def show_transcript(self):
         self.stack.setCurrentIndex(0)

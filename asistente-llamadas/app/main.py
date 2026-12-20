@@ -1,25 +1,41 @@
 """Asistente de llamadas: arranca la ventana y conecta todas las piezas."""
 import sys
 import threading
+import time
 
-from PySide6.QtCore import QObject, Signal
-from PySide6.QtWidgets import QApplication
+from .config import BASE, load_config, load_state, save_state
 
-from . import notes
-from .config import load_config, load_state, save_state
-from .hotkeys import HotkeyThread
-from .overlay import Overlay
-from .transcriber import Transcriber
+# Si se abre sin ventana negra (pythonw), los errores se guardan en app.log
+if sys.stderr is None or sys.stdout is None:
+    _log = open(BASE / "app.log", "a", encoding="utf-8", buffering=1)
+    sys.stdout = sys.stderr = _log
+
+from PySide6.QtCore import QObject, Signal  # noqa: E402
+from PySide6.QtWidgets import QApplication  # noqa: E402
+
+from . import notes  # noqa: E402
+from .calldetect import CallDetector  # noqa: E402
+from .hotkeys import HotkeyThread  # noqa: E402
+from .knowledge import Knowledge, is_question, suggestion_from_entry  # noqa: E402
+from .overlay import Overlay  # noqa: E402
+from .suggest import Suggester  # noqa: E402
+from .transcriber import Transcriber  # noqa: E402
+from .translator import Translator  # noqa: E402
 
 
 class Bridge(QObject):
     """Pasa avisos de los hilos de fondo a la ventana sin que se trabe."""
-    line = Signal(str, str)
+    line = Signal(str, str, str)
     status = Signal(str, str)
     note_ok = Signal(str, str)
     note_err = Signal(str, bool)
+    suggestion = Signal(dict)
+    thinking = Signal()
     toggle = Signal()
     showhide = Signal()
+    help = Signal()
+    call_started = Signal()
+    call_ended = Signal()
 
 
 class App:
@@ -30,36 +46,112 @@ class App:
         self.bridge = Bridge()
         self.win = Overlay(self.cfg, load_state())
 
-        self.lines = []
+        self.lines = []          # (hora, quien, idioma, texto) para la nota
         self.recording = False
         self.busy = False
         self.capture = None
+        self.auto_call = False   # la llamada la inicio la deteccion automatica
+        self.last_client = ("", "en")
+        self.last_topic = ("", 0.0)
+        self.ai_error_shown = False
 
         b = self.bridge
+        status = lambda text, kind="busy": b.status.emit(text, kind)  # noqa: E731
         b.line.connect(self.win.add_line)
         b.status.connect(self.win.set_status)
         b.note_ok.connect(self._note_ok)
         b.note_err.connect(self._note_err)
+        b.suggestion.connect(self.win.show_suggestion)
+        b.thinking.connect(self.win.show_thinking)
         b.toggle.connect(self.toggle)
         b.showhide.connect(self.win.toggle_visible)
+        b.help.connect(self.help_now)
+        b.call_started.connect(self._call_started)
+        b.call_ended.connect(self._call_ended)
         self.win.start_stop.connect(self.toggle)
         self.win.retry_note.connect(self.retry)
+        self.win.help_requested.connect(self.help_now)
         self.win.closing.connect(self.shutdown)
 
-        self.transcriber = Transcriber(self.cfg, self._on_text,
-                                       lambda text, kind="busy": b.status.emit(text, kind))
+        self.kb = Knowledge(status)
+        self.translator = Translator(status) if self.cfg.get("traducir", True) else None
+        self.suggester = Suggester(self.cfg, self._ai_result, self._ai_error)
+        self.transcriber = Transcriber(self.cfg, self._on_text, status)
+
         self.hotkeys = HotkeyThread({
             self.cfg.get("atajo_iniciar_detener", "ctrl+alt+l"): b.toggle.emit,
             self.cfg.get("atajo_mostrar_ocultar", "ctrl+alt+h"): b.showhide.emit,
+            self.cfg.get("atajo_sugerir", "ctrl+alt+s"): b.help.emit,
         }, lambda msg: b.status.emit(msg, "error"))
         self.hotkeys.start()
+
+        self.detector = None
+        if self.cfg.get("auto_detectar_llamada", True):
+            self.detector = CallDetector(self.cfg.get("apps_llamada", ["lightspeed"]),
+                                         b.call_started.emit, b.call_ended.emit)
+            self.detector.start()
 
     def _status(self, text, kind="ok"):
         self.bridge.status.emit(text, kind)
 
+    # ----- lo que se va diciendo (corre en el hilo de Whisper) -----
     def _on_text(self, ts, speaker, lang, text):
+        translation = ""
+        if self.translator and (speaker == "Cliente" or self.cfg.get("traducir_yo", False)):
+            translation = self.translator.translate(text, lang)
         self.lines.append((ts, speaker, lang, text))
-        self.bridge.line.emit(speaker, text)
+        self.bridge.line.emit(speaker, text, translation)
+        if speaker == "Cliente":
+            self._suggest(text, lang, forced=False)
+
+    def _suggest(self, text, lang, forced):
+        prev_text, _ = self.last_client
+        self.last_client = (text, lang)
+        query = text if len(text.split()) >= 5 or not prev_text else f"{prev_text} {text}"
+        entry = self.kb.search(query)
+        if entry is not None:
+            topic, when = self.last_topic
+            if forced or entry.get("tema") != topic or time.time() - when > 60:
+                self.last_topic = (entry.get("tema", ""), time.time())
+                self.bridge.suggestion.emit(suggestion_from_entry(entry, lang))
+            return
+        if self.cfg.get("sugerencias_ia", True) and (forced or is_question(text, lang)):
+            self.bridge.thinking.emit()
+            context = [(sp, t) for _, sp, _, t in self.lines[-8:]]
+            self.suggester.submit(context, text, lang)
+
+    def help_now(self):
+        text, lang = self.last_client
+        if not text:
+            self.win.show_thinking("Todavía no hay nada del cliente para sugerir.")
+            return
+        self.last_client = ("", lang)  # que use solo la ultima frase
+        threading.Thread(target=self._suggest, args=(text, lang, True), daemon=True).start()
+
+    def _ai_result(self, answer, ask, lang):
+        s = {"tema": "", "fuente": "ia", "decir": answer, "decir_es": "",
+             "preguntar": ask, "preguntar_es": ""}
+        if lang == "en" and self.translator:
+            s["decir_es"] = self.translator.translate(answer, "en")
+            s["preguntar_es"] = self.translator.translate(ask, "en") if ask else ""
+        self.bridge.suggestion.emit(s)
+
+    def _ai_error(self, msg):
+        self.bridge.suggestion.emit({"tema": "Sin sugerencia", "fuente": "ia", "decir": msg,
+                                     "decir_es": "", "preguntar": "", "preguntar_es": ""})
+
+    # ----- llamada detectada sola -----
+    def _call_started(self):
+        if self.recording or self.busy:
+            return
+        self.win.showNormal()
+        self.win.raise_()
+        self.start()
+        self.auto_call = self.recording
+
+    def _call_ended(self):
+        if self.recording and self.auto_call:
+            self.stop()
 
     # ----- iniciar / detener -----
     def toggle(self):
@@ -69,6 +161,7 @@ class App:
             self.stop()
         else:
             self.start()
+            self.auto_call = False
 
     def start(self):
         if self.transcriber.failed:
@@ -80,6 +173,8 @@ class App:
         from .audio import AudioCapture
 
         self.lines = []
+        self.last_client = ("", "en")
+        self.last_topic = ("", 0.0)
         self.win.clear_transcript()
         self.win.show_transcript()
         self.capture = AudioCapture(self.cfg, self.transcriber.submit)
@@ -101,7 +196,9 @@ class App:
             self.capture.stop()  # aqui se manda lo ultimo que se dijo
             self.capture = None
         self.recording = False
+        self.auto_call = False
         self.win.set_recording(False)
+        self.win.hide_suggestion()
         self.busy = True
         self._status("Terminando la transcripción...", "busy")
         threading.Thread(target=self._finish, daemon=True).start()
@@ -120,7 +217,7 @@ class App:
         threading.Thread(target=self._make_note, daemon=True).start()
 
     def _make_note(self):
-        self._status("Armando la nota...", "busy")
+        self._status("Armando la nota (tarda como un minuto)...", "busy")
         try:
             text = notes.generate_note(self.cfg, list(self.lines))
             path = notes.save_note(self.cfg, text)
@@ -149,9 +246,14 @@ class App:
             except Exception:
                 pass
         self.hotkeys.stop()
+        if self.detector:
+            self.detector.stop()
 
     def run(self):
-        self.win.show()
+        if "--minimizada" in sys.argv:
+            self.win.showMinimized()
+        else:
+            self.win.show()
         return self.qt.exec()
 
 

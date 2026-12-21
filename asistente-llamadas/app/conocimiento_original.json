@@ -1,0 +1,1123 @@
+{
+  "instrucciones": "Puedes agregar o cambiar entradas. 'claves' son palabras o frases (en ingles o espanol) que, si el cliente las dice, muestran esa respuesta. No importan mayusculas ni acentos. 'peso' (opcional) baja o sube la prioridad de una entrada, 1 es normal. Guarda el archivo y la app lo usa al instante, sin reiniciar. Copia una entrada completa, desde { hasta }, para agregar una nueva, y no olvides la coma entre entradas.",
+  "entradas": [
+    {
+      "tema": "Deducible",
+      "claves": [
+        "deductible",
+        "deducible"
+      ],
+      "respuesta_en": "Your deductible is the part you pay out of pocket on a claim, and the insurance pays the rest. A higher deductible lowers your premium and a lower one raises it.",
+      "respuesta_es": "El deducible es la parte que usted paga de su bolsillo en un reclamo, y el seguro paga el resto. Un deducible más alto baja el precio y uno más bajo lo sube.",
+      "preguntar_en": "Would you like me to quote it with a different deductible, like 500 or 1,000?",
+      "preguntar_es": "¿Quiere que se lo cotice con otro deducible, por ejemplo de 500 o de 1,000?"
+    },
+    {
+      "tema": "Liability",
+      "claves": [
+        "liability",
+        "liability only",
+        "solo liability",
+        "responsabilidad civil",
+        "danos a terceros",
+        "bodily injury",
+        "property damage"
+      ],
+      "respuesta_en": "Liability pays for the other person's injuries and damage to their car or property when the accident is your fault. It doesn't cover your own car.",
+      "respuesta_es": "La responsabilidad civil, o liability, paga las lesiones y los daños de la otra persona cuando el accidente es culpa suya. No cubre su propio carro.",
+      "preguntar_en": "Do you want just liability, or full coverage so your car is protected too?",
+      "preguntar_es": "¿Quiere solo liability o cobertura completa para que también cubra su carro?"
+    },
+    {
+      "tema": "Cobertura completa",
+      "claves": [
+        "full coverage",
+        "cobertura completa",
+        "cobertura total",
+        "full cover"
+      ],
+      "respuesta_en": "Full coverage usually means liability plus comprehensive and collision, so your own car is covered too, not just the other person.",
+      "respuesta_es": "Cobertura completa normalmente es liability más comprehensive y collision, así que también cubre su carro, no solo al otro.",
+      "preguntar_en": "Is the car financed or paid off? If it's financed, the lender usually requires full coverage.",
+      "preguntar_es": "¿El carro está financiado o ya está pagado? Si está financiado, normalmente el banco pide cobertura completa."
+    },
+    {
+      "tema": "Comprehensive",
+      "claves": [
+        "comprehensive",
+        "comprensivo",
+        "comprensiva",
+        "theft",
+        "stolen",
+        "robo",
+        "robaron",
+        "roban",
+        "robo del carro",
+        "se robaron",
+        "me robaron",
+        "hail",
+        "granizo",
+        "vandalism",
+        "vandalismo",
+        "hit a deer",
+        "venado"
+      ],
+      "respuesta_en": "Comprehensive covers damage to your car that isn't from a crash, like theft, hail, fire, vandalism, flooding or hitting an animal. Your deductible applies.",
+      "respuesta_es": "Comprehensive cubre daños a su carro que no son por choque, como robo, granizo, incendio, vandalismo, inundación o pegarle a un animal. Aplica su deducible.",
+      "preguntar_en": "Which vehicle was it, and when did it happen?",
+      "preguntar_es": "¿Cuál vehículo fue y cuándo pasó?"
+    },
+    {
+      "tema": "Collision",
+      "claves": [
+        "collision",
+        "colision",
+        "si choco",
+        "si tengo un choque",
+        "if i crash",
+        "if i hit"
+      ],
+      "respuesta_en": "Collision covers damage to your own car when you hit another car or an object, no matter who's at fault. Your deductible applies.",
+      "respuesta_es": "Collision cubre los daños a su propio carro cuando choca con otro carro o con algo, sin importar quién tuvo la culpa. Aplica su deducible.",
+      "preguntar_en": "Is the car financed or paid off?",
+      "preguntar_es": "¿El carro está financiado o ya está pagado?"
+    },
+    {
+      "tema": "Uninsured motorist",
+      "claves": [
+        "uninsured",
+        "underinsured",
+        "didn t have insurance",
+        "doesn t have insurance",
+        "no insurance",
+        "uninsured motorist",
+        "uim",
+        "sin seguro",
+        "conductor sin seguro",
+        "no tenia seguro",
+        "no tiene seguro"
+      ],
+      "respuesta_en": "Uninsured motorist covers you and your passengers if you're hit by someone with no insurance or not enough insurance. In Texas you can reject it, but only in writing.",
+      "respuesta_es": "Uninsured motorist lo cubre a usted y a sus pasajeros si le pega alguien sin seguro o con muy poco seguro. En Texas se puede rechazar, pero solo por escrito.",
+      "preguntar_en": "Do you want me to quote it with uninsured motorist included?",
+      "preguntar_es": "¿Quiere que se lo cotice con uninsured motorist incluido?"
+    },
+    {
+      "tema": "PIP y gastos médicos",
+      "claves": [
+        "pip",
+        "personal injury protection",
+        "medical payments",
+        "med pay",
+        "medpay",
+        "gastos medicos",
+        "proteccion contra lesiones"
+      ],
+      "respuesta_en": "PIP helps pay medical bills and lost wages for you and your passengers after an accident, no matter who's at fault. In Texas it's included unless you reject it in writing.",
+      "respuesta_es": "El PIP ayuda a pagar gastos médicos y salario perdido para usted y sus pasajeros después de un accidente, sin importar quién tuvo la culpa. En Texas viene incluido a menos que lo rechace por escrito.",
+      "preguntar_en": "Do you want to keep PIP on the policy?",
+      "preguntar_es": "¿Quiere dejar el PIP en la póliza?"
+    },
+    {
+      "tema": "Mínimo de Texas",
+      "claves": [
+        "state minimum",
+        "minimum coverage",
+        "lo minimo",
+        "cobertura minima",
+        "30 60 25",
+        "cheapest",
+        "lo mas barato",
+        "basic coverage"
+      ],
+      "respuesta_en": "The Texas minimum is 30/60/25: 30,000 per person and 60,000 per accident for injuries, and 25,000 for property damage. It's the cheapest option, but it only covers the other person.",
+      "respuesta_es": "El mínimo en Texas es 30/60/25: 30,000 por persona y 60,000 por accidente en lesiones, y 25,000 en daños a propiedad. Es lo más barato, pero solo cubre al otro.",
+      "preguntar_en": "How many vehicles and drivers would be on the policy?",
+      "preguntar_es": "¿Cuántos carros y cuántos conductores van en la póliza?"
+    },
+    {
+      "tema": "Carro de renta",
+      "claves": [
+        "rental",
+        "rental car",
+        "rental reimbursement",
+        "carro de renta",
+        "carro rentado",
+        "rentar un carro",
+        "auto de reemplazo"
+      ],
+      "respuesta_en": "Rental reimbursement pays for a rental car while yours is in the shop after a covered claim, up to the daily limit on your policy.",
+      "respuesta_es": "Rental reimbursement le paga un carro de renta mientras el suyo está en el taller por un reclamo cubierto, hasta el límite diario de su póliza.",
+      "preguntar_en": "Do you want me to check if you have rental on your policy?",
+      "preguntar_es": "¿Quiere que revise si tiene carro de renta en su póliza?"
+    },
+    {
+      "tema": "Asistencia en el camino",
+      "claves": [
+        "roadside",
+        "towing",
+        "tow truck",
+        "grua",
+        "remolque",
+        "flat tire",
+        "llanta ponchada",
+        "jump start",
+        "lockout"
+      ],
+      "respuesta_en": "Roadside assistance covers things like towing, a jump start, a flat tire or a lockout. Let me check if you have it on your policy.",
+      "respuesta_es": "La asistencia en el camino cubre cosas como grúa, pasar corriente, cambiar una llanta o abrir el carro. Déjeme revisar si la tiene en su póliza.",
+      "preguntar_en": "Where are you right now, and are you somewhere safe?",
+      "preguntar_es": "¿Dónde está ahorita y está en un lugar seguro?"
+    },
+    {
+      "tema": "Agregar vehículo",
+      "claves": [
+        "add a car",
+        "add a vehicle",
+        "add my car",
+        "add the car",
+        "new car",
+        "bought a car",
+        "add a truck",
+        "add my truck",
+        "new truck",
+        "bought a truck",
+        "agregar la troca",
+        "troca nueva",
+        "camioneta nueva",
+        "just bought",
+        "agregar un carro",
+        "agregar el carro",
+        "agregar carro",
+        "anadir un carro",
+        "compre un carro",
+        "carro nuevo",
+        "nuevo carro",
+        "agregar un vehiculo",
+        "replace my car",
+        "cambiar de carro"
+      ],
+      "respuesta_en": "I can add the new vehicle for you. I just need the VIN, the date you bought it, and to know if it's financed or paid off.",
+      "respuesta_es": "Con gusto le agrego el carro nuevo. Solo necesito el VIN, la fecha en que lo compró y saber si está financiado o pagado.",
+      "preguntar_en": "Can you give me the VIN and the purchase date? Is it financed?",
+      "preguntar_es": "¿Me puede dar el VIN y la fecha de compra? ¿Está financiado?"
+    },
+    {
+      "tema": "Quitar vehículo",
+      "claves": [
+        "remove a car",
+        "remove the car",
+        "remove a vehicle",
+        "remove the vehicle",
+        "take the car off",
+        "sold my car",
+        "sold the car",
+        "quitar un carro",
+        "quitar el carro",
+        "vendi el carro",
+        "vendi mi carro",
+        "dar de baja el carro"
+      ],
+      "respuesta_en": "No problem, I can remove that vehicle. I just need to confirm which one and the date you want it taken off.",
+      "respuesta_es": "Claro, le quito ese vehículo. Solo necesito confirmar cuál es y la fecha desde la que lo quiere quitar.",
+      "preguntar_en": "Which vehicle is it, and did you sell it or is it just not being driven?",
+      "preguntar_es": "¿Cuál vehículo es? ¿Lo vendió o nomás ya no lo maneja?"
+    },
+    {
+      "tema": "Agregar conductor",
+      "claves": [
+        "add a driver",
+        "add driver",
+        "add my son",
+        "add my daughter",
+        "add my wife",
+        "add my husband",
+        "new driver",
+        "agregar un conductor",
+        "agregar conductor",
+        "agregar un chofer",
+        "agregar a mi hijo",
+        "agregar a mi hija",
+        "agregar a mi esposa",
+        "agregar a mi esposo",
+        "agrego a mi hijo",
+        "agrego a mi hija",
+        "agrego a mi esposa",
+        "agrego a mi esposo",
+        "agregar a mi",
+        "nuevo conductor"
+      ],
+      "respuesta_en": "I can add the driver. I'll just need their full name, date of birth and driver's license number.",
+      "respuesta_es": "Claro, lo agrego. Necesito su nombre completo, fecha de nacimiento y número de licencia.",
+      "preguntar_en": "What's their full name, date of birth and license number?",
+      "preguntar_es": "¿Cuál es su nombre completo, fecha de nacimiento y número de licencia?"
+    },
+    {
+      "tema": "Quitar o excluir conductor",
+      "claves": [
+        "remove a driver",
+        "remove driver",
+        "take a driver off",
+        "exclude",
+        "excluded driver",
+        "quitar un conductor",
+        "quitar conductor",
+        "quitar un chofer",
+        "excluir",
+        "excluido",
+        "moved out",
+        "ya no vive"
+      ],
+      "respuesta_en": "To take a driver off, they need to have their own insurance or be excluded. If they're excluded, they can't drive any car on the policy, and if they do, there's no coverage.",
+      "respuesta_es": "Para quitar a un conductor, tiene que tener su propio seguro o hay que excluirlo. Si se excluye, no puede manejar ningún carro de la póliza, y si lo hace no hay cobertura.",
+      "preguntar_en": "Does that driver still live with you, and do they have their own insurance?",
+      "preguntar_es": "¿Esa persona todavía vive con usted y tiene su propio seguro?"
+    },
+    {
+      "tema": "Cambio de dirección",
+      "claves": [
+        "change my address",
+        "change address",
+        "new address",
+        "i moved",
+        "we moved",
+        "me mude",
+        "nos mudamos",
+        "me cambie de casa",
+        "cambiar mi direccion",
+        "cambio de direccion",
+        "nueva direccion",
+        "cambiar la direccion"
+      ],
+      "respuesta_en": "I can update your address. Just so you know, moving can change your rate a little because pricing depends on the area.",
+      "respuesta_es": "Le actualizo la dirección. Nomás para que sepa, al cambiarse de casa el precio puede cambiar un poco porque depende de la zona.",
+      "preguntar_en": "What's the new address, and what date did you move?",
+      "preguntar_es": "¿Cuál es la dirección nueva y en qué fecha se cambió?"
+    },
+    {
+      "tema": "Tarjetas de seguro",
+      "claves": [
+        "proof of insurance",
+        "insurance card",
+        "insurance cards",
+        "id card",
+        "id cards",
+        "tarjeta de seguro",
+        "tarjetas de seguro",
+        "comprobante de seguro",
+        "prueba de seguro",
+        "constancia de seguro"
+      ],
+      "respuesta_en": "I can send you your insurance cards right now by email or text.",
+      "respuesta_es": "Ahorita mismo le mando sus tarjetas de seguro por correo o por mensaje.",
+      "preguntar_en": "Do you want them by email or by text?",
+      "preguntar_es": "¿Se las mando por correo o por mensaje?"
+    },
+    {
+      "tema": "Hoja de declaraciones",
+      "claves": [
+        "declarations",
+        "dec page",
+        "declaration page",
+        "pagina de declaraciones",
+        "hoja de declaraciones",
+        "hoja de coberturas",
+        "what does my policy cover",
+        "que cubre mi poliza",
+        "que cubre mi seguro"
+      ],
+      "respuesta_en": "Your declarations page shows all your coverages, limits, deductibles, vehicles and drivers. I can email it to you and we can go over it together.",
+      "respuesta_es": "La hoja de declaraciones muestra todas sus coberturas, límites, deducibles, carros y conductores. Se la puedo mandar por correo y la revisamos juntos.",
+      "preguntar_en": "What's the best email to send it to?",
+      "preguntar_es": "¿A qué correo se la mando?"
+    },
+    {
+      "tema": "Renovación",
+      "claves": [
+        "renewal",
+        "renew",
+        "renovacion",
+        "renovar",
+        "se vence",
+        "expires",
+        "expiration",
+        "vencimiento"
+      ],
+      "respuesta_en": "Your policy renews automatically as long as the payment goes through. Let me check your renewal date and the new premium for you.",
+      "respuesta_es": "Su póliza se renueva sola siempre y cuando pase el pago. Déjeme revisar la fecha de renovación y el nuevo precio.",
+      "preguntar_en": "Would you like me to shop it with other companies to see if we can get you a better price?",
+      "preguntar_es": "¿Quiere que la cotice con otras compañías a ver si le consigo mejor precio?"
+    },
+    {
+      "tema": "Subió el precio",
+      "claves": [
+        "went up",
+        "goes up",
+        "go up",
+        "gone up",
+        "sube",
+        "subir el precio",
+        "price increase",
+        "rate increase",
+        "increased",
+        "raised my rate",
+        "why is it more",
+        "why did it go up",
+        "subio",
+        "aumento",
+        "mas caro",
+        "por que subio"
+      ],
+      "respuesta_en": "I understand. Rates have gone up with most companies because repair costs and claims went up. Let me review your policy and shop it with our other companies to see if I can find you something better.",
+      "respuesta_es": "Le entiendo. Los precios han subido en casi todas las compañías porque las reparaciones y los reclamos han subido. Déjeme revisar su póliza y cotizarla con otras compañías a ver si le encuentro algo mejor.",
+      "preguntar_en": "Have you had any tickets, accidents or changes in the last year?",
+      "preguntar_es": "¿Ha tenido multas, accidentes o algún cambio en el último año?"
+    },
+    {
+      "tema": "Cancelar póliza",
+      "claves": [
+        "cancel",
+        "cancel my policy",
+        "cancellation",
+        "cancelar",
+        "cancelar mi poliza",
+        "quiero cancelar",
+        "dar de baja"
+      ],
+      "respuesta_en": "I can help with that. Before we cancel, can I ask why? Sometimes I can find you a better price or fix whatever the issue is.",
+      "respuesta_es": "Con gusto le ayudo. Antes de cancelar, ¿me puede decir por qué? A veces le puedo encontrar mejor precio o arreglar lo que esté pasando.",
+      "preguntar_en": "What date do you want it canceled, and do you already have new insurance? A gap in coverage can raise your rates later.",
+      "preguntar_es": "¿Para qué fecha la quiere cancelar y ya tiene otro seguro? Quedarse sin seguro unos días le puede subir el precio después."
+    },
+    {
+      "tema": "Aviso de cancelación",
+      "claves": [
+        "cancellation notice",
+        "notice of cancellation",
+        "aviso de cancelacion",
+        "carta de cancelacion",
+        "reinstate",
+        "reinstatement",
+        "rehabilitar",
+        "lapse",
+        "lapsed",
+        "se cancelo",
+        "se me cancelo",
+        "late payment",
+        "pago atrasado",
+        "no pague"
+      ],
+      "respuesta_en": "If you got a cancellation notice for nonpayment, usually if we make the payment before the cancellation date, the policy stays active. Let me check the exact date and amount.",
+      "respuesta_es": "Si le llegó un aviso de cancelación por falta de pago, normalmente si hacemos el pago antes de la fecha de cancelación, la póliza sigue activa. Déjeme revisar la fecha exacta y la cantidad.",
+      "preguntar_en": "Do you want to make the payment right now so it doesn't cancel?",
+      "preguntar_es": "¿Quiere hacer el pago ahorita para que no se cancele?"
+    },
+    {
+      "tema": "Hacer un pago",
+      "claves": [
+        "make a payment",
+        "pay my bill",
+        "pay my policy",
+        "pay my insurance",
+        "hacer un pago",
+        "quiero pagar",
+        "pagar mi seguro",
+        "pagar mi poliza",
+        "pagar la poliza"
+      ],
+      "respuesta_en": "Sure, I can help you make a payment. You can pay with a card or a bank account, and I'll give you a confirmation number.",
+      "respuesta_es": "Claro, le ayudo a hacer el pago. Puede pagar con tarjeta o con cuenta de banco y le doy un número de confirmación.",
+      "preguntar_en": "Will you pay with a card or a bank account?",
+      "preguntar_es": "¿Va a pagar con tarjeta o con cuenta de banco?"
+    },
+    {
+      "tema": "Fecha y monto del pago",
+      "claves": [
+        "due date",
+        "when is my payment",
+        "how much do i owe",
+        "how much is my payment",
+        "cuando vence mi pago",
+        "cuando se vence el pago",
+        "cuanto debo",
+        "cuanto es mi pago",
+        "fecha de pago",
+        "cuanto pago"
+      ],
+      "respuesta_en": "Let me pull up your account and tell you exactly when your next payment is due and how much it is.",
+      "respuesta_es": "Déjeme revisar su cuenta y le digo exactamente cuándo vence su próximo pago y cuánto es.",
+      "preguntar_en": "Can I get your date of birth or policy number to pull up your account?",
+      "preguntar_es": "¿Me da su fecha de nacimiento o número de póliza para buscar su cuenta?"
+    },
+    {
+      "tema": "Periodo de gracia",
+      "claves": [
+        "grace period",
+        "periodo de gracia",
+        "dias de gracia",
+        "pay late",
+        "pagar tarde"
+      ],
+      "respuesta_en": "The grace period depends on the company. Let me check your policy so I can tell you exactly how many days you have.",
+      "respuesta_es": "El periodo de gracia depende de la compañía. Déjeme revisar su póliza para decirle exactamente cuántos días tiene.",
+      "preguntar_en": "When do you think you'll be able to make the payment?",
+      "preguntar_es": "¿Para cuándo cree que pueda hacer el pago?"
+    },
+    {
+      "tema": "Pago automático",
+      "claves": [
+        "autopay",
+        "auto pay",
+        "automatic payment",
+        "automatic payments",
+        "eft",
+        "pago automatico",
+        "pagos automaticos",
+        "domiciliar"
+      ],
+      "respuesta_en": "I can set up autopay so the payment comes out automatically every month. Some companies even give a discount for it.",
+      "respuesta_es": "Le puedo poner pagos automáticos para que se cobre solo cada mes. Algunas compañías hasta dan descuento por eso.",
+      "preguntar_en": "Do you want it from a card or a bank account, and what day of the month works best?",
+      "preguntar_es": "¿Lo quiere con tarjeta o cuenta de banco, y qué día del mes le queda mejor?"
+    },
+    {
+      "tema": "Reembolso",
+      "claves": [
+        "refund",
+        "reembolso",
+        "devolucion",
+        "money back",
+        "me regresan el dinero"
+      ],
+      "respuesta_en": "If you overpaid or canceled early, the company usually sends the refund by check or back to your card within a few weeks. Let me check the status for you.",
+      "respuesta_es": "Si pagó de más o canceló antes, la compañía normalmente manda el reembolso en cheque o a la tarjeta en unas semanas. Déjeme revisar cómo va.",
+      "preguntar_en": "When was the policy canceled or the payment made?",
+      "preguntar_es": "¿Cuándo se canceló la póliza o cuándo hizo el pago?"
+    },
+    {
+      "tema": "Descuentos",
+      "claves": [
+        "discount",
+        "descuento",
+        "cheaper",
+        "lower my payment",
+        "lower my premium",
+        "save money",
+        "bajar el precio",
+        "bajar el pago",
+        "ahorrar"
+      ],
+      "respuesta_en": "There are a few discounts we can look at, like bundling home and auto, paying in full, autopay, paperless, good driver and good student. Let me see which ones you qualify for.",
+      "respuesta_es": "Hay varios descuentos que podemos revisar, como juntar casa y carro, pagar todo de una vez, pago automático, sin papel, buen conductor y buen estudiante. Déjeme ver cuáles le aplican.",
+      "preguntar_en": "Do you own or rent your home, and is your home insurance with us?",
+      "preguntar_es": "¿Su casa es propia o renta, y tiene el seguro de casa con nosotros?"
+    },
+    {
+      "tema": "Juntar casa y carro",
+      "claves": [
+        "bundle",
+        "bundling",
+        "multi policy",
+        "home and auto",
+        "casa y carro",
+        "juntar los seguros",
+        "paquete"
+      ],
+      "respuesta_en": "Bundling your home and auto with the same company usually gives you a nice discount on both policies.",
+      "respuesta_es": "Si junta su casa y su carro en la misma compañía, normalmente le dan un buen descuento en las dos pólizas.",
+      "preguntar_en": "Who's your home insurance with right now, and when does it renew?",
+      "preguntar_es": "¿Con quién tiene el seguro de casa ahorita y cuándo se renueva?"
+    },
+    {
+      "tema": "Multas",
+      "claves": [
+        "ticket",
+        "speeding",
+        "multa",
+        "infraccion",
+        "exceso de velocidad",
+        "defensive driving",
+        "manejo defensivo",
+        "points on my license",
+        "puntos"
+      ],
+      "respuesta_en": "A ticket can raise your rate at renewal, depending on the company and the violation. A defensive driving course can sometimes keep it off your record, and some companies give a discount for it.",
+      "respuesta_es": "Una multa le puede subir el precio en la renovación, depende de la compañía y de la infracción. Un curso de manejo defensivo a veces evita que quede en su récord, y algunas compañías dan descuento por eso.",
+      "preguntar_en": "When did you get the ticket and what was it for?",
+      "preguntar_es": "¿Cuándo le dieron la multa y por qué fue?"
+    },
+    {
+      "tema": "Accidente",
+      "claves": [
+        "accident",
+        "accidente",
+        "choque",
+        "chocaron",
+        "choque",
+        "me pegaron",
+        "crash",
+        "hit me",
+        "rear ended",
+        "fender bender"
+      ],
+      "respuesta_en": "First, is everyone okay? I'll help you start the claim. I'll need the date, the location, what happened, and the other driver's information if you have it.",
+      "respuesta_es": "Primero, ¿todos están bien? Le ayudo a abrir el reclamo. Voy a necesitar la fecha, el lugar, qué pasó y los datos del otro conductor si los tiene.",
+      "preguntar_en": "Did you get the other driver's name, insurance and plate number? Was there a police report?",
+      "preguntar_es": "¿Tiene el nombre, el seguro y las placas del otro conductor? ¿Hubo reporte de policía?"
+    },
+    {
+      "tema": "Reclamo",
+      "claves": [
+        "claim",
+        "file a claim",
+        "claim number",
+        "reclamo",
+        "reclamacion",
+        "abrir un reclamo",
+        "hacer un reclamo",
+        "numero de reclamo"
+      ],
+      "respuesta_en": "You can file the claim directly with the company 24/7, and I can give you the claims number or start it with you right now.",
+      "respuesta_es": "Puede reportar el reclamo directamente con la compañía las 24 horas, y yo le doy el número de reclamos o lo abrimos juntos ahorita.",
+      "preguntar_en": "What happened, and when?",
+      "preguntar_es": "¿Qué pasó y cuándo?"
+    },
+    {
+      "tema": "¿Me sube si hago reclamo?",
+      "claves": [
+        "will my rate go up",
+        "raise my rate",
+        "affect my rate",
+        "me va a subir",
+        "afecta mi precio",
+        "si hago un reclamo"
+      ],
+      "respuesta_en": "It depends on the type of claim and who's at fault. An at-fault accident usually affects the rate, while something like hail or a not-at-fault accident usually affects it less.",
+      "respuesta_es": "Depende del tipo de reclamo y de quién tuvo la culpa. Un accidente con culpa normalmente sí afecta el precio, y algo como granizo o un accidente sin culpa normalmente afecta menos.",
+      "preguntar_en": "Can you tell me what happened?",
+      "preguntar_es": "¿Me puede contar qué pasó?"
+    },
+    {
+      "tema": "Parabrisas",
+      "claves": [
+        "windshield",
+        "glass",
+        "parabrisas",
+        "vidrio",
+        "cristal",
+        "estrellado",
+        "cracked windshield"
+      ],
+      "respuesta_en": "Windshield damage usually falls under comprehensive. Some policies have full glass coverage with no deductible, so let me check yours.",
+      "respuesta_es": "El daño al parabrisas normalmente entra en comprehensive. Algunas pólizas tienen cobertura de vidrios sin deducible, déjeme revisar la suya.",
+      "preguntar_en": "Is it a chip or a crack, and about how big is it?",
+      "preguntar_es": "¿Es un golpecito o una grieta, y de qué tamaño más o menos?"
+    },
+    {
+      "tema": "Gap",
+      "claves": [
+        "gap insurance",
+        "gap coverage",
+        "seguro gap",
+        "cobertura gap",
+        "loan payoff",
+        "owe more than"
+      ],
+      "respuesta_en": "Gap coverage pays the difference between what you owe on the loan and what the car is worth if it's totaled. Not every company offers it, so let me check.",
+      "respuesta_es": "La cobertura gap paga la diferencia entre lo que debe del préstamo y lo que vale el carro si es pérdida total. No todas las compañías la ofrecen, déjeme revisar.",
+      "preguntar_en": "Is the car financed or leased, and about how much do you still owe?",
+      "preguntar_es": "¿El carro está financiado o en lease, y más o menos cuánto debe todavía?"
+    },
+    {
+      "tema": "Financiera o dealer",
+      "claves": [
+        "lienholder",
+        "lien holder",
+        "lender",
+        "loss payee",
+        "financiera",
+        "dealer",
+        "dealership",
+        "the bank needs",
+        "el banco me pide"
+      ],
+      "respuesta_en": "I can add the lienholder to the policy and send proof of insurance to the lender or the dealer.",
+      "respuesta_es": "Le agrego la financiera a la póliza y le mando el comprobante de seguro al banco o al dealer.",
+      "preguntar_en": "What's the name and address of the lender, and do you have the loan number?",
+      "preguntar_es": "¿Cuál es el nombre y la dirección de la financiera, y tiene el número de préstamo?"
+    },
+    {
+      "tema": "Cotización",
+      "claves": [
+        "quote",
+        "cotizacion",
+        "cotizar",
+        "how much would it be",
+        "how much would it cost",
+        "cuanto me saldria",
+        "cuanto cuesta",
+        "cuanto me cobran"
+      ],
+      "respuesta_en": "I'd be happy to get you a quote. I'll need the drivers' names, dates of birth and license numbers, plus the VIN or the year, make and model of the vehicles.",
+      "respuesta_es": "Con gusto le hago una cotización. Necesito nombre, fecha de nacimiento y número de licencia de los conductores, y el VIN o año, marca y modelo de los carros.",
+      "preguntar_en": "Do you have insurance right now, and when does it expire?",
+      "preguntar_es": "¿Tiene seguro ahorita y cuándo se le vence?"
+    },
+    {
+      "tema": "Fecha de inicio",
+      "claves": [
+        "effective date",
+        "start today",
+        "when does it start",
+        "when does coverage start",
+        "fecha de inicio",
+        "empieza hoy",
+        "cuando empieza",
+        "a partir de cuando"
+      ],
+      "respuesta_en": "Coverage starts on the effective date on your policy, once the first payment is made. We can usually start it as soon as today.",
+      "respuesta_es": "La cobertura empieza en la fecha efectiva de la póliza, una vez que se hace el primer pago. Normalmente la podemos empezar hoy mismo.",
+      "preguntar_en": "What date do you want the coverage to start?",
+      "preguntar_es": "¿Desde qué fecha quiere que empiece la cobertura?"
+    },
+    {
+      "tema": "Endoso",
+      "claves": [
+        "endorsement",
+        "endoso",
+        "change to my policy",
+        "make a change",
+        "cambio a mi poliza",
+        "hacer un cambio"
+      ],
+      "respuesta_en": "An endorsement is just a change to your policy, like adding a car or a driver, or changing coverage. Your premium can go up or down depending on the change.",
+      "respuesta_es": "Un endoso es simplemente un cambio a su póliza, como agregar un carro, un conductor o cambiar coberturas. El precio puede subir o bajar según el cambio.",
+      "preguntar_en": "What change do you need, and starting what date?",
+      "preguntar_es": "¿Qué cambio necesita y desde qué fecha?"
+    },
+    {
+      "tema": "SR-22",
+      "claves": [
+        "sr22",
+        "sr 22",
+        "fr44",
+        "financial responsibility",
+        "license suspended",
+        "suspended license",
+        "licencia suspendida"
+      ],
+      "respuesta_en": "An SR-22 is a form the company files with the state to prove you have insurance, usually after a suspension or certain violations. In Texas you usually need to keep it for two years without a gap.",
+      "respuesta_es": "El SR-22 es un formulario que la compañía manda al estado para comprobar que tiene seguro, normalmente después de una suspensión o ciertas infracciones. En Texas normalmente se tiene que mantener dos años sin interrupción.",
+      "preguntar_en": "Do you have the letter from DPS or the court that says you need it?",
+      "preguntar_es": "¿Tiene la carta del DPS o de la corte que dice que lo necesita?"
+    },
+    {
+      "tema": "Uber o entregas",
+      "claves": [
+        "uber",
+        "lyft",
+        "doordash",
+        "instacart",
+        "grubhub",
+        "rideshare",
+        "delivery",
+        "entregas",
+        "repartidor",
+        "business use",
+        "uso comercial",
+        "for work"
+      ],
+      "respuesta_en": "A personal auto policy usually doesn't cover you while you're driving for Uber, Lyft or deliveries. You may need a rideshare endorsement or a commercial policy, so let me check.",
+      "respuesta_es": "Una póliza personal normalmente no lo cubre mientras maneja para Uber, Lyft o entregas. Puede que necesite un endoso de rideshare o una póliza comercial, déjeme revisar.",
+      "preguntar_en": "Which apps do you drive for, and about how many hours a week?",
+      "preguntar_es": "¿Para qué aplicaciones maneja y como cuántas horas a la semana?"
+    },
+    {
+      "tema": "México",
+      "claves": [
+        "mexico",
+        "cross the border",
+        "cruzar la frontera",
+        "la frontera",
+        "border"
+      ],
+      "respuesta_en": "Most US policies don't cover you in Mexico. You'll need to buy Mexican auto insurance before you cross, and it's usually sold by the day.",
+      "respuesta_es": "La mayoría de las pólizas de Estados Unidos no lo cubren en México. Necesita comprar seguro mexicano antes de cruzar, y normalmente se vende por día.",
+      "preguntar_en": "What dates are you traveling, and in which vehicle?",
+      "preguntar_es": "¿Qué fechas va a viajar y en cuál carro?"
+    },
+    {
+      "tema": "Licencia o identificación",
+      "claves": [
+        "no license",
+        "international license",
+        "foreign license",
+        "mexican license",
+        "matricula",
+        "itin",
+        "passport",
+        "no tengo licencia",
+        "sin licencia",
+        "licencia internacional",
+        "licencia de mexico",
+        "pasaporte"
+      ],
+      "respuesta_en": "Some companies accept an international or foreign license, or a matrícula or passport. Let me check which of our companies accept it.",
+      "respuesta_es": "Algunas compañías aceptan licencia internacional o de otro país, o matrícula o pasaporte. Déjeme revisar cuáles de nuestras compañías la aceptan.",
+      "preguntar_en": "What type of license or ID do you have?",
+      "preguntar_es": "¿Qué tipo de licencia o identificación tiene?"
+    },
+    {
+      "tema": "Crédito",
+      "claves": [
+        "credit",
+        "credit score",
+        "credit check",
+        "credito",
+        "buro de credito"
+      ],
+      "respuesta_en": "In Texas, companies can use a credit-based insurance score as one factor in the price. It's a soft check, so it doesn't hurt your credit.",
+      "respuesta_es": "En Texas las compañías pueden usar el historial de crédito como uno de los factores del precio. Es una consulta suave, así que no le afecta el crédito.",
+      "preguntar_en": "",
+      "preguntar_es": ""
+    },
+    {
+      "tema": "Conductor joven",
+      "claves": [
+        "teen",
+        "teenager",
+        "teen driver",
+        "learner permit",
+        "good student",
+        "driver ed",
+        "hijo adolescente",
+        "buen estudiante",
+        "permiso de manejo",
+        "acaba de sacar la licencia",
+        "just got his license",
+        "just got her license"
+      ],
+      "respuesta_en": "Adding a teen driver will raise the price, but a good student discount can help if they have a B average or better. Some companies also give a discount for driver's ed.",
+      "respuesta_es": "Agregar a un joven sube el precio, pero el descuento de buen estudiante ayuda si tiene promedio de B o mejor. Algunas compañías también dan descuento por clases de manejo.",
+      "preguntar_en": "How old are they, do they have their license or just a permit, and how are their grades?",
+      "preguntar_es": "¿Qué edad tiene, ya tiene licencia o solo permiso, y cómo van sus calificaciones?"
+    },
+    {
+      "tema": "Otra persona maneja mi carro",
+      "claves": [
+        "drives my car",
+        "drive my car",
+        "driving my car",
+        "borrow my car",
+        "borrows my car",
+        "lend my car",
+        "prestar mi carro",
+        "presto mi carro",
+        "maneja mi carro",
+        "manejar mi carro"
+      ],
+      "respuesta_en": "Usually the coverage follows the car, so if someone borrows it once in a while they're normally covered. But anyone who lives with you or drives it regularly needs to be listed on the policy.",
+      "respuesta_es": "Normalmente la cobertura sigue al carro, así que si alguien lo maneja de vez en cuando normalmente está cubierto. Pero cualquier persona que viva con usted o lo maneje seguido tiene que estar en la póliza.",
+      "preguntar_en": "Does that person live with you, and how often do they drive the car?",
+      "preguntar_es": "¿Esa persona vive con usted y qué tan seguido maneja el carro?"
+    },
+    {
+      "tema": "Hablar con el agente",
+      "claves": [
+        "speak to an agent",
+        "talk to an agent",
+        "talk to someone",
+        "supervisor",
+        "manager",
+        "call me back",
+        "hablar con un agente",
+        "hablar con alguien",
+        "me regresa la llamada",
+        "que me llamen"
+      ],
+      "respuesta_en": "Of course. Let me get your name and the best number to reach you, and I'll have the agent call you back as soon as possible.",
+      "respuesta_es": "Claro que sí. Déjeme su nombre y el mejor número para llamarle, y le pido al agente que le regrese la llamada lo antes posible.",
+      "preguntar_en": "What's the best number and time to call you back?",
+      "preguntar_es": "¿A qué número y a qué hora le podemos llamar?"
+    },
+    {
+      "tema": "Seguro de casa",
+      "claves": [
+        "homeowners",
+        "home insurance",
+        "house insurance",
+        "homeowners insurance",
+        "seguro de casa",
+        "seguro de la casa",
+        "seguro de vivienda"
+      ],
+      "respuesta_en": "Homeowners insurance covers the house itself, your belongings, your liability if someone gets hurt on your property, and extra living expenses if you can't live there after a covered loss.",
+      "respuesta_es": "El seguro de casa cubre la casa, sus pertenencias, su responsabilidad si alguien se lastima en su propiedad y los gastos para vivir en otro lado si no puede quedarse ahí después de un daño cubierto.",
+      "preguntar_en": "Do you own the home, and is there a mortgage on it?",
+      "preguntar_es": "¿La casa es suya y tiene hipoteca?",
+      "peso": 0.4
+    },
+    {
+      "tema": "Dwelling (la casa)",
+      "claves": [
+        "dwelling",
+        "coverage a",
+        "rebuild",
+        "replacement cost",
+        "reconstruir",
+        "costo de reemplazo",
+        "estructura de la casa"
+      ],
+      "respuesta_en": "Dwelling is the coverage for the structure of the house. It should be enough to rebuild the home, which isn't the same as the market value.",
+      "respuesta_es": "Dwelling es la cobertura de la estructura de la casa. Debe alcanzar para reconstruirla, que no es lo mismo que lo que vale en el mercado.",
+      "preguntar_en": "What's the square footage and the year the home was built?",
+      "preguntar_es": "¿Cuántos pies cuadrados tiene la casa y de qué año es?"
+    },
+    {
+      "tema": "Pertenencias",
+      "claves": [
+        "personal property",
+        "belongings",
+        "contents",
+        "pertenencias",
+        "contenido",
+        "mis cosas",
+        "muebles",
+        "furniture",
+        "jewelry",
+        "joyas"
+      ],
+      "respuesta_en": "Personal property covers your belongings like furniture, clothes and electronics. Jewelry and other valuables usually have a lower limit unless you list them separately.",
+      "respuesta_es": "Personal property cubre sus cosas, como muebles, ropa y electrónicos. Las joyas y cosas de valor normalmente tienen un límite más bajo a menos que se agreguen aparte.",
+      "preguntar_en": "Do you have any jewelry or valuables worth more than a couple thousand dollars?",
+      "preguntar_es": "¿Tiene joyas o cosas de valor de más de un par de miles de dólares?"
+    },
+    {
+      "tema": "Otras estructuras",
+      "claves": [
+        "other structures",
+        "fence",
+        "cerca",
+        "barda",
+        "shed",
+        "bodega",
+        "detached garage",
+        "garage separado",
+        "carport"
+      ],
+      "respuesta_en": "Other structures covers things that aren't attached to the house, like a fence, a shed or a detached garage.",
+      "respuesta_es": "Other structures cubre cosas que no están pegadas a la casa, como la cerca, una bodega o un garage separado.",
+      "preguntar_en": "What got damaged, and how did it happen?",
+      "preguntar_es": "¿Qué se dañó y cómo pasó?"
+    },
+    {
+      "tema": "Loss of use",
+      "claves": [
+        "loss of use",
+        "additional living expense",
+        "living expenses",
+        "temporary housing",
+        "hotel",
+        "donde vivir",
+        "no puedo vivir"
+      ],
+      "respuesta_en": "Loss of use pays extra costs like a hotel or rent and meals if you can't live in your home after a covered loss.",
+      "respuesta_es": "Loss of use paga gastos extra como hotel o renta y comida si no puede vivir en su casa después de un daño cubierto.",
+      "preguntar_en": "Is the home livable right now?",
+      "preguntar_es": "¿Se puede vivir en la casa ahorita?"
+    },
+    {
+      "tema": "Viento, granizo y techo",
+      "claves": [
+        "roof",
+        "techo",
+        "hail",
+        "granizo",
+        "wind and hail",
+        "viento y granizo",
+        "hail damage",
+        "storm",
+        "tormenta",
+        "percentage deductible",
+        "deducible de porcentaje"
+      ],
+      "respuesta_en": "In Texas a lot of home policies have a separate wind and hail deductible that's a percentage of the dwelling coverage, like 1% or 2%. So on a $300,000 home, a 1% deductible would be $3,000.",
+      "respuesta_es": "En Texas muchas pólizas de casa tienen un deducible aparte para viento y granizo que es un porcentaje de la cobertura de la casa, como 1% o 2%. En una casa de $300,000, el 1% serían $3,000.",
+      "preguntar_en": "When did the storm happen, and is there damage inside the house too?",
+      "preguntar_es": "¿Cuándo fue la tormenta y hay daño adentro de la casa también?"
+    },
+    {
+      "tema": "Inundación",
+      "claves": [
+        "flood",
+        "flooding",
+        "flood insurance",
+        "inundacion",
+        "se inundo",
+        "inunda",
+        "inundo",
+        "seguro de inundacion"
+      ],
+      "respuesta_en": "A regular homeowners policy doesn't cover flooding from rising water. You need a separate flood policy, and it usually takes 30 days to start.",
+      "respuesta_es": "La póliza normal de casa no cubre inundaciones por agua que sube. Se necesita una póliza de inundación aparte, y normalmente tarda 30 días en empezar.",
+      "preguntar_en": "Do you want me to get you a flood quote?",
+      "preguntar_es": "¿Quiere que le cotice un seguro de inundación?"
+    },
+    {
+      "tema": "Fuga de agua",
+      "claves": [
+        "leak",
+        "leaking",
+        "water damage",
+        "pipe burst",
+        "burst pipe",
+        "fuga",
+        "tuberia",
+        "se reviento",
+        "goteando",
+        "dano de agua"
+      ],
+      "respuesta_en": "Sudden water damage, like a pipe that bursts, is usually covered. Slow leaks or wear and tear usually aren't. I can help you start the claim.",
+      "respuesta_es": "Un daño de agua repentino, como una tubería que se revienta, normalmente está cubierto. Las fugas lentas o el desgaste normalmente no. Le ayudo a abrir el reclamo.",
+      "preguntar_en": "When did it start, where is the water coming from, and were you able to stop it?",
+      "preguntar_es": "¿Cuándo empezó, de dónde sale el agua y ya la pudo parar?"
+    },
+    {
+      "tema": "Responsabilidad en la casa",
+      "claves": [
+        "dog",
+        "perro",
+        "dog bite",
+        "mordida",
+        "someone got hurt",
+        "slip and fall",
+        "se lastimo",
+        "pool",
+        "alberca",
+        "piscina",
+        "trampoline",
+        "trampolin"
+      ],
+      "respuesta_en": "Your home liability covers you if someone gets hurt on your property or you're responsible for damage to others. Some companies ask about certain dog breeds, pools and trampolines.",
+      "respuesta_es": "La responsabilidad de su casa lo cubre si alguien se lastima en su propiedad o si usted es responsable de daños a otros. Algunas compañías preguntan por ciertas razas de perro, albercas y trampolines.",
+      "preguntar_en": "Do you have a dog, a pool or a trampoline at the home?",
+      "preguntar_es": "¿Tiene perro, alberca o trampolín en la casa?"
+    },
+    {
+      "tema": "Hipoteca y escrow",
+      "claves": [
+        "mortgage",
+        "mortgagee",
+        "escrow",
+        "hipoteca",
+        "hipotecaria",
+        "mortgage company",
+        "closing",
+        "cierre",
+        "title company"
+      ],
+      "respuesta_en": "If your insurance is paid through escrow, the mortgage company pays the premium for you at renewal. I can send them the declarations page and the invoice.",
+      "respuesta_es": "Si su seguro se paga por escrow, la compañía hipotecaria paga el seguro por usted en la renovación. Yo les puedo mandar la hoja de declaraciones y la factura.",
+      "preguntar_en": "What's the name of your mortgage company and your loan number?",
+      "preguntar_es": "¿Cuál es su compañía hipotecaria y su número de préstamo?"
+    },
+    {
+      "tema": "Inspección",
+      "claves": [
+        "inspection",
+        "inspector",
+        "inspeccion",
+        "photos of the house",
+        "fotos de la casa",
+        "roof age",
+        "age of the roof",
+        "edad del techo",
+        "how old is the roof"
+      ],
+      "respuesta_en": "Companies sometimes send an inspector to take photos of the outside of the house. It's normal and they don't need to go inside.",
+      "respuesta_es": "Las compañías a veces mandan a un inspector a tomar fotos de afuera de la casa. Es normal y no tienen que entrar.",
+      "preguntar_en": "How old is the roof, and has it ever been replaced?",
+      "preguntar_es": "¿Qué edad tiene el techo y alguna vez lo han cambiado?"
+    },
+    {
+      "tema": "Renters",
+      "claves": [
+        "renters",
+        "renters insurance",
+        "renter",
+        "seguro de inquilino",
+        "seguro de renta",
+        "apartment",
+        "apartamento",
+        "inquilino"
+      ],
+      "respuesta_en": "Renters insurance covers your belongings and your liability, and it's usually pretty affordable. A lot of apartments require it.",
+      "respuesta_es": "El seguro de inquilino cubre sus cosas y su responsabilidad, y normalmente es bastante barato. Muchos apartamentos lo piden.",
+      "preguntar_en": "Does your apartment require a certain liability amount, and do they need to be listed on the policy?",
+      "preguntar_es": "¿Su apartamento pide cierta cantidad de liability y que los pongan en la póliza?"
+    },
+    {
+      "tema": "Landlord",
+      "claves": [
+        "landlord",
+        "rental property",
+        "investment property",
+        "dwelling fire",
+        "dp3",
+        "dp1",
+        "propiedad de renta",
+        "casa que rento",
+        "la rento",
+        "arrendador"
+      ],
+      "respuesta_en": "If you rent the house out to someone, you need a landlord or dwelling policy instead of a regular homeowners policy. It covers the building and your liability, and the tenant should have their own renters insurance.",
+      "respuesta_es": "Si le renta la casa a alguien, necesita una póliza de landlord o dwelling en vez de una de casa normal. Cubre la construcción y su responsabilidad, y el inquilino debe tener su propio seguro de inquilino.",
+      "preguntar_en": "Is someone living there right now, and is it a house, a duplex or a condo?",
+      "preguntar_es": "¿Alguien vive ahí ahorita, y es casa, dúplex o condominio?"
+    },
+    {
+      "tema": "Casa vacía",
+      "claves": [
+        "vacant",
+        "empty house",
+        "unoccupied",
+        "vacia",
+        "nadie vive",
+        "desocupada"
+      ],
+      "respuesta_en": "If the home is going to be empty for a while, we need to let the company know, because most policies limit coverage on vacant homes.",
+      "respuesta_es": "Si la casa va a estar vacía un tiempo, hay que avisarle a la compañía, porque la mayoría de las pólizas limitan la cobertura en casas vacías.",
+      "preguntar_en": "How long will it be empty, and is it for sale or being remodeled?",
+      "preguntar_es": "¿Cuánto tiempo va a estar vacía y está en venta o en remodelación?"
+    },
+    {
+      "tema": "Umbrella",
+      "claves": [
+        "umbrella",
+        "sombrilla",
+        "extra liability",
+        "more liability",
+        "mas proteccion"
+      ],
+      "respuesta_en": "An umbrella policy adds extra liability protection, usually a million dollars, on top of your home and auto. It's usually not expensive for what it covers.",
+      "respuesta_es": "La póliza umbrella le da protección extra de responsabilidad, normalmente un millón de dólares, encima de la de casa y carro. Normalmente no es cara para lo que cubre.",
+      "preguntar_en": "How many vehicles and properties do you have?",
+      "preguntar_es": "¿Cuántos carros y propiedades tiene?"
+    },
+    {
+      "tema": "Condominio",
+      "claves": [
+        "condo",
+        "condominium",
+        "ho6",
+        "ho 6",
+        "townhome",
+        "condominio"
+      ],
+      "respuesta_en": "A condo policy covers the inside of your unit, your belongings and your liability. The HOA policy usually covers the outside, so it's good to check their master policy.",
+      "respuesta_es": "La póliza de condominio cubre el interior de su unidad, sus cosas y su responsabilidad. El seguro de la HOA normalmente cubre lo de afuera, así que conviene revisar su póliza maestra.",
+      "preguntar_en": "Do you have a copy of the HOA's insurance or bylaws?",
+      "preguntar_es": "¿Tiene copia del seguro de la HOA o de sus reglas?"
+    }
+  ]
+}

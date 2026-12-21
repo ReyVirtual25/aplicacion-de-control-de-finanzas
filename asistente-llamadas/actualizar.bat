@@ -20,6 +20,23 @@ set "SRC="
 for /d %%D in ("%TMPD%\*") do if exist "%%D\asistente-llamadas\app" set "SRC=%%D\asistente-llamadas"
 if not defined SRC goto nodownload
 echo Copiando archivos nuevos...
+rem Base de conocimiento: se actualiza solo si no la has editado
+if not exist app\conocimiento_original.json (
+  copy /y conocimiento.json conocimiento.respaldo.json >nul
+  copy /y "%SRC%\conocimiento.json" conocimiento.json >nul
+  echo   Base de conocimiento actualizada. Tu version anterior quedo en conocimiento.respaldo.json
+  goto kbdone
+)
+fc /b conocimiento.json app\conocimiento_original.json >nul 2>nul
+if errorlevel 1 (
+  echo   Tu base de conocimiento tiene cambios tuyos: no la toco.
+  copy /y "%SRC%\conocimiento.json" conocimiento.nuevo.json >nul
+  echo   La version nueva quedo en conocimiento.nuevo.json por si quieres verla.
+) else (
+  copy /y "%SRC%\conocimiento.json" conocimiento.json >nul
+  echo   Base de conocimiento actualizada.
+)
+:kbdone
 robocopy "%SRC%\app" "%CD%\app" /E /NFL /NDL /NJH /NJS /NP >nul
 for %%F in (README.md requirements.txt instalar.bat iniciar.bat crear_accesos.bat ver_dispositivos.bat) do copy /y "%SRC%\%%F" "%CD%\%%F" >nul
 copy /y "%SRC%\actualizar.bat" "%CD%\actualizar.nuevo" >nul

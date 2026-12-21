@@ -51,6 +51,10 @@
         "stolen",
         "robo",
         "robaron",
+        "roban",
+        "robo del carro",
+        "se robaron",
+        "me robaron",
         "hail",
         "granizo",
         "vandalism",
@@ -67,7 +71,11 @@
       "tema": "Collision",
       "claves": [
         "collision",
-        "colision"
+        "colision",
+        "si choco",
+        "si tengo un choque",
+        "if i crash",
+        "if i hit"
       ],
       "respuesta_en": "Collision covers damage to your own car when you hit another car or an object, no matter who's at fault. Your deductible applies.",
       "respuesta_es": "Collision cubre los daños a su propio carro cuando choca con otro carro o con algo, sin importar quién tuvo la culpa. Aplica su deducible.",

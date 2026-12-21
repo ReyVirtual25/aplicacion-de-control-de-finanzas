@@ -1,4 +1,5 @@
 """Transcripcion local con faster-whisper. Solo ingles y espanol."""
+import collections
 import os
 import queue
 import re
@@ -30,10 +31,23 @@ class Transcriber:
         self.failed = False
         self.model = None
         self.last_lang = {}
+        self.pending = collections.Counter()  # frases que faltan por llamada
+        self.lock = threading.Lock()
         threading.Thread(target=self._run, daemon=True).start()
 
-    def submit(self, speaker, audio):
-        self.q.put((time.time(), speaker, audio))
+    def submit(self, speaker, audio, tag=None):
+        with self.lock:
+            self.pending[tag] += 1
+        self.q.put((time.time(), speaker, audio, tag))
+
+    def wait_done(self, tag, timeout=120):
+        """Espera a que se transcriba todo lo de una llamada."""
+        end = time.time() + timeout
+        while time.time() < end:
+            with self.lock:
+                if self.pending[tag] <= 0:
+                    return
+            time.sleep(0.2)
 
     def _load(self):
         from faster_whisper import WhisperModel
@@ -60,14 +74,16 @@ class Transcriber:
         self.ready.set()
         self.on_status("Listo. Empieza solo con la llamada, o con el botón Iniciar.", "ok")
         while True:
-            ts, speaker, audio = self.q.get()
+            ts, speaker, audio, tag = self.q.get()
             try:
                 text, lang = self._transcribe(speaker, audio)
                 if text:
-                    self.on_text(ts, speaker, lang, text)
+                    self.on_text(ts, speaker, lang, text, tag)
             except Exception as e:
                 self.on_status(f"Error al transcribir: {e}", "error")
             finally:
+                with self.lock:
+                    self.pending[tag] -= 1
                 self.q.task_done()
 
     def _transcribe(self, speaker, audio):

@@ -14,7 +14,7 @@ echo Bajando la version nueva...
 set "TMPD=%TEMP%\asistente-update"
 if exist "%TMPD%" rmdir /s /q "%TMPD%"
 mkdir "%TMPD%"
-powershell -NoProfile -Command "$ProgressPreference='SilentlyContinue'; Invoke-WebRequest -UseBasicParsing -Uri 'https://github.com/ReyVirtual25/aplicacion-de-control-de-finanzas/archive/refs/heads/claude/wizardly-darwin-ee3fle.zip' -OutFile ($env:TMPD + '\update.zip'); Expand-Archive -Force ($env:TMPD + '\update.zip') $env:TMPD"
+powershell -NoProfile -Command "$ProgressPreference='SilentlyContinue'; [Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; Invoke-WebRequest -UseBasicParsing -Uri 'https://github.com/ReyVirtual25/aplicacion-de-control-de-finanzas/archive/refs/heads/claude/wizardly-darwin-ee3fle.zip' -OutFile ($env:TMPD + '\update.zip'); Expand-Archive -Force ($env:TMPD + '\update.zip') $env:TMPD"
 if errorlevel 1 goto nodownload
 set "SRC="
 for /d %%D in ("%TMPD%\*") do if exist "%%D\asistente-llamadas\app" set "SRC=%%D\asistente-llamadas"

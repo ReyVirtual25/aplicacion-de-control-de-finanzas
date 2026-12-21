@@ -46,9 +46,12 @@ class App:
         self.bridge = Bridge()
         self.win = Overlay(self.cfg, load_state())
 
-        self.lines = []          # (hora, quien, idioma, texto) para la nota
+        self.lines = []          # (hora, quien, idioma, texto) de la llamada actual, para la nota
+        self.calls = {}          # numero de llamada -> sus lineas
+        self.session = 0         # numero de la llamada actual
+        self.note_lines = []     # lineas de la ultima nota, para "Rehacer nota"
         self.recording = False
-        self.busy = False
+        self.busy = False        # armando una nota
         self.capture = None
         self.auto_call = False   # la llamada la inicio la deteccion automatica
         self.last_client = ("", "en")
@@ -95,11 +98,13 @@ class App:
         self.bridge.status.emit(text, kind)
 
     # ----- lo que se va diciendo (corre en el hilo de Whisper) -----
-    def _on_text(self, ts, speaker, lang, text):
+    def _on_text(self, ts, speaker, lang, text, tag=None):
+        self.calls.setdefault(tag, []).append((ts, speaker, lang, text))
+        if tag != self.session or not self.recording:
+            return  # resto de una llamada anterior: va a su nota, no a la pantalla
         translation = ""
         if self.translator and (speaker == "Cliente" or self.cfg.get("traducir_yo", False)):
             translation = self.translator.translate(text, lang)
-        self.lines.append((ts, speaker, lang, text))
         self.bridge.line.emit(speaker, text, translation)
         if speaker == "Cliente":
             self._suggest(text, lang, forced=False)
@@ -129,6 +134,8 @@ class App:
         threading.Thread(target=self._suggest, args=(text, lang, True), daemon=True).start()
 
     def _ai_result(self, answer, ask, lang):
+        if not self.recording:
+            return  # la llamada ya termino
         s = {"tema": "", "fuente": "ia", "decir": answer, "decir_es": "",
              "preguntar": ask, "preguntar_es": ""}
         if lang == "en" and self.translator:
@@ -137,12 +144,14 @@ class App:
         self.bridge.suggestion.emit(s)
 
     def _ai_error(self, msg):
+        if not self.recording:
+            return
         self.bridge.suggestion.emit({"tema": "Sin sugerencia", "fuente": "ia", "decir": msg,
                                      "decir_es": "", "preguntar": "", "preguntar_es": ""})
 
     # ----- llamada detectada sola -----
     def _call_started(self):
-        if self.recording or self.busy:
+        if self.recording:
             return
         self.win.showNormal()
         self.win.raise_()
@@ -155,9 +164,7 @@ class App:
 
     # ----- iniciar / detener -----
     def toggle(self):
-        if self.busy:
-            self._status("Espera un momento, estoy armando la nota.", "busy")
-        elif self.recording:
+        if self.recording:
             self.stop()
         else:
             self.start()
@@ -172,12 +179,15 @@ class App:
             return
         from .audio import AudioCapture
 
-        self.lines = []
+        self.session += 1
+        sid = self.session
+        self.lines = self.calls.setdefault(sid, [])
         self.last_client = ("", "en")
         self.last_topic = ("", 0.0)
         self.win.clear_transcript()
         self.win.show_transcript()
-        self.capture = AudioCapture(self.cfg, self.transcriber.submit)
+        self.capture = AudioCapture(
+            self.cfg, lambda speaker, audio: self.transcriber.submit(speaker, audio, sid))
         try:
             problems = self.capture.start()
         except Exception as e:
@@ -201,25 +211,28 @@ class App:
         self.win.hide_suggestion()
         self.busy = True
         self._status("Terminando la transcripción...", "busy")
-        threading.Thread(target=self._finish, daemon=True).start()
+        threading.Thread(target=self._finish, args=(self.session,), daemon=True).start()
 
-    def _finish(self):
-        self.transcriber.q.join()
-        if not self.lines:
+    def _finish(self, sid):
+        self.transcriber.wait_done(sid)
+        lines = self.calls.pop(sid, [])
+        if not lines:
             self.bridge.note_err.emit("No se escuchó conversación, así que no hay nota.", False)
             return
-        self._make_note()
+        self.note_lines = lines
+        self._make_note(lines)
 
     def retry(self):
-        if self.busy or self.recording or not self.lines:
+        if self.busy or not self.note_lines:
             return
         self.busy = True
-        threading.Thread(target=self._make_note, daemon=True).start()
+        threading.Thread(target=self._make_note, args=(self.note_lines,), daemon=True).start()
 
-    def _make_note(self):
-        self._status("Armando la nota (tarda como un minuto)...", "busy")
+    def _make_note(self, lines):
+        if not self.recording:
+            self._status("Armando la nota (tarda como un minuto)...", "busy")
         try:
-            text = notes.generate_note(self.cfg, list(self.lines))
+            text = notes.generate_note(self.cfg, list(lines))
             path = notes.save_note(self.cfg, text)
             self.bridge.note_ok.emit(text, path)
         except notes.NoteError as e:
@@ -229,11 +242,19 @@ class App:
 
     def _note_ok(self, text, path):
         self.busy = False
+        if self.recording:  # ya empezo otra llamada: no le tapo la transcripcion
+            self.win.show_note(text, path, switch=False)
+            self._status("Escuchando... (la nota anterior ya está lista en 'Ver nota')", "rec")
+            return
         self.win.show_note(text, path)
         self._status("Nota lista.", "ok")
 
     def _note_err(self, msg, can_retry):
         self.busy = False
+        if self.recording:
+            if can_retry:
+                self._status("Escuchando... (no se pudo armar la nota anterior)", "rec")
+            return
         self.win.show_note_error(msg, can_retry)
         self._status("No se pudo armar la nota." if can_retry else "Listo.",
                      "error" if can_retry else "ok")

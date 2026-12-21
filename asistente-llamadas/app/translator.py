@@ -73,7 +73,12 @@ ANTES = {
            "agregarlo": "añadirlo", "agregarla": "añadirla", "agregarle": "añadirle",
            "aseguranza": "seguro", "traila": "remolque", "trailas": "remolques",
            "troca": "camioneta", "trocas": "camionetas", "jalo": "remolco", "jalar": "remolcar",
-           "parqueado": "estacionado", "aplicación": "solicitud"},
+           "parqueado": "estacionado", "aplicación": "solicitud",
+           "me cubre": "estoy cubierto", "me cubren": "estoy cubierto",
+           "me roban el": "roban mi", "me roban la": "roban mi",
+           "me robaron el": "robaron mi", "me robaron la": "robaron mi",
+           "asegurar mi": "el seguro para mi", "asegurar el": "el seguro para el",
+           "si choco": "si tengo un choque", "choqué": "tuve un choque"},
     "en": {"lienholder": "lender", "lien holder": "lender"},
 }
 DESPUES = {

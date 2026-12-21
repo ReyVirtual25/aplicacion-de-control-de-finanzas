@@ -275,8 +275,6 @@ class Overlay(QWidget):
     def clear_transcript(self):
         self.transcript.clear()
         self.sug.setVisible(False)
-        self.has_note = False
-        self.btn_note.setVisible(False)
 
     def add_line(self, speaker, text, translation=""):
         bar = self.transcript.verticalScrollBar()
@@ -323,7 +321,7 @@ class Overlay(QWidget):
     def show_note_page(self):
         self.stack.setCurrentIndex(1)
 
-    def show_note(self, text, path):
+    def show_note(self, text, path, switch=True):
         self.note_path = path
         self.has_note = True
         self.note_edit.setReadOnly(False)
@@ -334,7 +332,8 @@ class Overlay(QWidget):
         self.btn_retry.setText("Rehacer nota")
         self.btn_retry.setVisible(True)
         self.btn_note.setVisible(True)
-        self.show_note_page()
+        if switch:
+            self.show_note_page()
 
     def show_note_error(self, msg, can_retry=True):
         self.note_path = None

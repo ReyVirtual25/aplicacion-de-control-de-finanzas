@@ -12,7 +12,8 @@
   "sugerencias_ia": true,
   "auto_detectar_llamada": true,
   "apps_llamada": [
-    "lightspeed"
+    "lightspeed",
+    "whatsapp"
   ],
   "atajo_iniciar_detener": "ctrl+alt+l",
   "atajo_mostrar_ocultar": "ctrl+alt+h",

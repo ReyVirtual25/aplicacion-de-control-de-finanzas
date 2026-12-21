@@ -91,6 +91,12 @@ Trae 62 temas comunes de auto y casa (deducibles, liability, coberturas, renovac
 
 ---
 
+## Actualizar a una versión nueva
+
+Cuando te avise que hay mejoras, dale doble clic a **`actualizar`**. Baja la versión nueva, la instala y vuelve a abrir la app. Tu `config.json`, tu `conocimiento.json` y tus notas no se tocan.
+
+---
+
 ## 4. Si algo no funciona
 
 | Problema | Solución |

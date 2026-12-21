@@ -83,6 +83,16 @@ DESPUES = {
 }
 
 
+def _broken(out, source):
+    """Detecta cuando el modelo se traba y repite cosas sin sentido."""
+    if "@@" in out or len(out) > 3 * len(source) + 20:
+        return True
+    if re.search(r"(\w{3,})\1{2,}", out):  # la misma palabra pegada 3 veces o mas
+        return True
+    words = out.lower().split()
+    return len(words) >= 6 and len(set(words)) <= len(words) // 3
+
+
 def _apply(text, table):
     for old, new in table.items():
         def fix(m, new=new):
@@ -149,7 +159,9 @@ class _Model:
         if not sentences:
             return ""
         batch = [self.tokenizer.encode(s) for s in sentences]
-        kw = dict(beam_size=2, max_decoding_length=256, replace_unknowns=True)
+        longest = max(len(b) for b in batch)
+        kw = dict(beam_size=2, replace_unknowns=True, no_repeat_ngram_size=3,
+                  max_decoding_length=min(256, 2 * longest + 10))
         if self.prefix:
             kw["target_prefix"] = [[self.prefix]] * len(batch)
         with self.lock:
@@ -160,7 +172,8 @@ class _Model:
             if self.prefix and tokens and tokens[0] == self.prefix:
                 tokens = tokens[1:]
             out.append(self.tokenizer.decode(tokens))
-        return _apply(" ".join(o.strip() for o in out if o.strip()), DESPUES.get(tgt, {}))
+        out = [o.strip() for o in out if o.strip() and not _broken(o, text)]
+        return _apply(" ".join(out), DESPUES.get(tgt, {}))
 
 
 class Translator:

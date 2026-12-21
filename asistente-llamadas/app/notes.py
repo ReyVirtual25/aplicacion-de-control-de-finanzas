@@ -28,8 +28,8 @@ Transcript:
 {transcript}
 
 Note:""",
-    "es": """Ayudas a una asistente de una agencia de seguros a escribir una nota rapida para el archivo del cliente despues de una llamada.
-En la transcripcion, "Agente" es la asistente y "Cliente" es la otra persona en la llamada.
+    "es": """Ayudas a quien atiende en una agencia de seguros a escribir una nota rapida para el archivo del cliente despues de una llamada.
+En la transcripcion, "Agente" es quien atiende en la agencia y "Cliente" es la otra persona en la llamada.
 
 Escribe la nota en espanol, como la escribiria una persona real en el sistema: casual, clara y corta.
 Reglas:
